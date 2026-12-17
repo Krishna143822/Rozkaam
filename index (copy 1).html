@@ -1,0 +1,1437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101722">
+<title>ROZKAAM - Everyday Utility Hub</title>
+
+<style>
+:root {
+  --bg:#101722;
+  --panel:#182332;
+  --panel2:#202e3e;
+  --border:#2c3d50;
+  --text:#eef4fa;
+  --muted:#a0afbf;
+  --accent:#58e6a5;
+  --blue:#72baff;
+  --red:#ff7182;
+  --shadow:0 8px 28px rgba(0,0,0,.15);
+}
+body.light {
+  --bg:#f1f5f9;
+  --panel:#ffffff;
+  --panel2:#edf2f7;
+  --border:#d7e0e9;
+  --text:#172333;
+  --muted:#657589;
+  --accent:#078c5b;
+  --blue:#176fbd;
+  --red:#d73550;
+  --shadow:0 8px 25px rgba(20,40,60,.07);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {
+  height:auto;
+  min-height:72px;
+  padding:14px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  background:var(--panel);
+}
+.brand {
+  font-weight:900;
+  font-size:25px;
+  letter-spacing:2px;
+  color:var(--accent);
+}
+.brand span {color:var(--text)}
+.header-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:12px;
+  font-weight:700;
+}
+.btn:hover {filter:brightness(1.12)}
+.btn.primary {
+  color:#06170f;
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.btn.danger {color:var(--red)}
+.app {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  max-width:1500px;
+  margin:auto;
+  min-height:calc(100vh - 72px);
+}
+.sidebar {
+  padding:22px 14px;
+  border-right:1px solid var(--border);
+  background:var(--panel);
+}
+.side-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:5px 10px 15px;
+}
+.nav {
+  display:grid;
+  gap:6px;
+}
+.nav button {
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  text-align:left;
+  padding:13px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+.nav button:hover,.nav button.active {
+  color:var(--accent);
+  background:var(--panel2);
+  border-color:var(--border);
+}
+.sidebar-note {
+  margin:25px 8px 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+main {
+  min-width:0;
+  padding:30px;
+}
+.page-heading {
+  margin-bottom:24px;
+}
+.page-heading h1 {
+  font-size:30px;
+  margin:0 0 8px;
+}
+.page-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+.view {display:none}
+.view.active {display:block}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.card {
+  min-width:0;
+  padding:21px;
+  border-radius:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.card h2 {
+  margin:0 0 8px;
+  font-size:18px;
+}
+.muted {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.stat-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin:20px 0;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:10px;
+}
+.stat strong {
+  display:block;
+  color:var(--accent);
+  font-size:27px;
+  margin-top:9px;
+}
+.stat span {color:var(--muted);font-size:12px}
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.quick {
+  padding:17px;
+  text-align:left;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:10px;
+}
+.quick strong {display:block;margin-bottom:7px}
+.quick span {color:var(--muted);font-size:11px;line-height:1.5}
+.field {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+  min-width:0;
+}
+.field:focus {border-color:var(--accent)}
+textarea.field {
+  min-height:230px;
+  resize:vertical;
+  line-height:1.6;
+}
+.form-row {
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+.form-row .field {flex:1}
+.task-list {
+  display:grid;
+  gap:9px;
+  margin-top:17px;
+}
+.task {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:8px;
+}
+.task input {accent-color:var(--accent)}
+.task .task-name {
+  flex:1;
+  min-width:0;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.task.done .task-name {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.task small {color:var(--muted);font-size:10px}
+.task-delete {
+  color:var(--red);
+  border:0;
+  background:transparent;
+  padding:6px;
+  font-size:11px;
+}
+.filters {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.filters button {font-size:11px}
+.filters button.selected {
+  color:var(--accent);
+  border-color:var(--accent);
+}
+.status {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
+  min-height:15px;
+}
+.timer-box {text-align:center;padding:20px 5px}
+.timer-mode {
+  color:var(--blue);
+  letter-spacing:2px;
+  font-size:12px;
+}
+.timer-time {
+  font-size:clamp(55px,10vw,85px);
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  margin:18px 0;
+}
+.timer-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+.mode-row {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.mode-row button {font-size:11px}
+.calc-result {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:17px;
+  margin-top:15px;
+}
+.calc-result strong {
+  display:block;
+  font-size:26px;
+  color:var(--accent);
+  overflow-wrap:anywhere;
+  margin-top:8px;
+}
+.two-inputs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:14px 0;
+}
+.tool-buttons {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+.tool-buttons button {font-size:11px}
+.text-stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.text-stats span {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:9px 11px;
+  color:var(--muted);
+  font-size:11px;
+}
+.converter-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+.result-box {
+  padding:18px;
+  margin-top:15px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.result-box strong {
+  display:block;
+  color:var(--accent);
+  font-size:25px;
+  overflow-wrap:anywhere;
+  margin-top:7px;
+}
+.setting-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.setting-row:last-child {border-bottom:0}
+.setting-row p {margin:5px 0 0}
+.notice {
+  padding:13px;
+  border-radius:8px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+.empty {
+  padding:22px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+footer {
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+@media(max-width:850px) {
+  .app {grid-template-columns:1fr}
+  .sidebar {
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:10px;
+  }
+  .side-label,.sidebar-note {display:none}
+  .nav {
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+  }
+  .nav button {
+    white-space:nowrap;
+    padding:10px 12px;
+  }
+  main {padding:22px 17px}
+}
+@media(max-width:600px) {
+  header {padding:13px}
+  .brand {font-size:21px}
+  .header-actions {width:100%}
+  .header-actions .btn {flex:1}
+  .grid {grid-template-columns:1fr}
+  .stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-heading h1 {font-size:25px}
+  .form-row {flex-wrap:wrap}
+  .form-row .btn {width:100%}
+  .converter-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ROZ<span>KAAM</span></div>
+  <div class="header-actions">
+    <button class="btn" id="langBtn">हिंदी</button>
+    <button class="btn" id="themeBtn">Light mode</button>
+    <button class="btn primary" id="exportTop">Export backup</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-label" data-en="WORKSPACE" data-hi="WORKSPACE">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-view="dashboard" data-en="Home" data-hi="होम">Home</button>
+      <button data-view="tasks" data-en="My Tasks" data-hi="मेरे काम">My Tasks</button>
+      <button data-view="notes" data-en="Quick Notes" data-hi="क्विक नोट्स">Quick Notes</button>
+      <button data-view="focus" data-en="Focus Timer" data-hi="फोकस टाइमर">Focus Timer</button>
+      <button data-view="calculator" data-en="Calculator" data-hi="कैलकुलेटर">Calculator</button>
+      <button data-view="texttools" data-en="Text Toolkit" data-hi="टेक्स्ट टूलकिट">Text Toolkit</button>
+      <button data-view="converter" data-en="Unit Converter" data-hi="यूनिट कन्वर्टर">Unit Converter</button>
+      <button data-view="settings" data-en="Settings & Backup" data-hi="सेटिंग्स और बैकअप">Settings & Backup</button>
+    </nav>
+    <div class="sidebar-note" data-en="Simple tools. Less clutter. More doing." data-hi="आसान टूल्स। कम उलझन। ज्यादा काम।">
+      Simple tools. Less clutter. More doing.
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="view active" id="dashboard">
+      <div class="page-heading">
+        <h1 data-en="Your everyday workspace" data-hi="आपका रोज़ का वर्कस्पेस">Your everyday workspace</h1>
+        <p data-en="One place for tasks, notes, focus and useful tools." data-hi="काम, नोट्स, फोकस और उपयोगी टूल्स — सब एक जगह।">
+          One place for tasks, notes, focus and useful tools.
+        </p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span data-en="Total tasks" data-hi="कुल काम">Total tasks</span>
+          <strong id="statTasks">0</strong>
+        </div>
+        <div class="stat">
+          <span data-en="Completed tasks" data-hi="पूरे हुए काम">Completed tasks</span>
+          <strong id="statDone">0</strong>
+        </div>
+        <div class="stat">
+          <span data-en="Notes characters" data-hi="नोट्स के अक्षर">Notes characters</span>
+          <strong id="statNotes">0</strong>
+        </div>
+      </div>
+
+      <div class="page-heading">
+        <h2 data-en="Quick access" data-hi="क्विक एक्सेस">Quick access</h2>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick" data-go="tasks">
+          <strong data-en="My Tasks" data-hi="मेरे काम">My Tasks</strong>
+          <span data-en="Plan and track your day." data-hi="अपने दिन के काम व्यवस्थित करें।">Plan and track your day.</span>
+        </button>
+        <button class="quick" data-go="notes">
+          <strong data-en="Quick Notes" data-hi="क्विक नोट्स">Quick Notes</strong>
+          <span data-en="Save ideas in your browser." data-hi="अपने ब्राउज़र में विचार सेव करें।">Save ideas in your browser.</span>
+        </button>
+        <button class="quick" data-go="focus">
+          <strong data-en="Focus Timer" data-hi="फोकस टाइमर">Focus Timer</strong>
+          <span data-en="Focus sessions and short breaks." data-hi="फोकस सेशन और छोटे ब्रेक।">Focus sessions and short breaks.</span>
+        </button>
+        <button class="quick" data-go="calculator">
+          <strong data-en="Calculator" data-hi="कैलकुलेटर">Calculator</strong>
+          <span data-en="Calculate everyday numbers." data-hi="रोज़मर्रा की गणना करें।">Calculate everyday numbers.</span>
+        </button>
+        <button class="quick" data-go="texttools">
+          <strong data-en="Text Toolkit" data-hi="टेक्स्ट टूलकिट">Text Toolkit</strong>
+          <span data-en="Count and change text." data-hi="टेक्स्ट गिनें और बदलें।">Count and change text.</span>
+        </button>
+        <button class="quick" data-go="converter">
+          <strong data-en="Unit Converter" data-hi="यूनिट कन्वर्टर">Unit Converter</strong>
+          <span data-en="Convert length, weight and temperature." data-hi="लंबाई, वजन और तापमान बदलें।">Convert length, weight and temperature.</span>
+        </button>
+      </div>
+
+      <div class="notice" data-en="Your tasks and notes are stored in this browser on this device. Use Settings & Backup to export a copy before clearing browser data." data-hi="आपके काम और नोट्स इसी डिवाइस के ब्राउज़र में सेव होते हैं। ब्राउज़र डेटा साफ करने से पहले Settings & Backup से कॉपी एक्सपोर्ट करें।">
+        Your tasks and notes are stored in this browser on this device. Use Settings & Backup to export a copy before clearing browser data.
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" id="tasks">
+      <div class="page-heading">
+        <h1 data-en="My Tasks" data-hi="मेरे काम">My Tasks</h1>
+        <p data-en="Add tasks, mark them complete or remove them." data-hi="काम जोड़ें, पूरे होने पर टिक करें या हटाएं।">Add tasks, mark them complete or remove them.</p>
+      </div>
+      <div class="card">
+        <form class="form-row" id="taskForm">
+          <input class="field" id="taskInput" maxlength="160" required data-en-placeholder="Write a task..." data-hi-placeholder="कोई काम लिखें..." placeholder="Write a task...">
+          <button class="btn primary" type="submit" data-en="Add task" data-hi="काम जोड़ें">Add task</button>
+        </form>
+        <div class="filters">
+          <button class="btn selected" data-filter="all" data-en="All" data-hi="सभी">All</button>
+          <button class="btn" data-filter="active" data-en="Active" data-hi="बाकी">Active</button>
+          <button class="btn" data-filter="done" data-en="Completed" data-hi="पूरे">Completed</button>
+          <button class="btn danger" id="clearCompleted" data-en="Clear completed" data-hi="पूरे काम हटाएं">Clear completed</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div class="status" id="taskSummary"></div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="view" id="notes">
+      <div class="page-heading">
+        <h1 data-en="Quick Notes" data-hi="क्विक नोट्स">Quick Notes</h1>
+        <p data-en="Your writing saves automatically in this browser." data-hi="आपकी लिखी बातें इस ब्राउज़र में अपने आप सेव होती हैं।">Your writing saves automatically in this browser.</p>
+      </div>
+      <div class="card">
+        <textarea class="field" id="notesArea" maxlength="30000" data-en-placeholder="Write your ideas, reminders or notes here..." data-hi-placeholder="अपने विचार, रिमाइंडर या नोट्स यहां लिखें..." placeholder="Write your ideas, reminders or notes here..."></textarea>
+        <div class="status" id="notesStatus">Saved locally in this browser.</div>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section class="view" id="focus">
+      <div class="page-heading">
+        <h1 data-en="Focus Timer" data-hi="फोकस टाइमर">Focus Timer</h1>
+        <p data-en="A simple timer for focused work and breaks." data-hi="ध्यान लगाकर काम करने और ब्रेक लेने के लिए आसान टाइमर।">A simple timer for focused work and breaks.</p>
+      </div>
+      <div class="card timer-box">
+        <div class="mode-row">
+          <button class="btn primary" id="focusMode" data-en="Focus · 25 min" data-hi="फोकस · 25 मिनट">Focus · 25 min</button>
+          <button class="btn" id="breakMode" data-en="Break · 5 min" data-hi="ब्रेक · 5 मिनट">Break · 5 min</button>
+        </div>
+        <div class="timer-mode" id="timerLabel">FOCUS SESSION</div>
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-actions">
+          <button class="btn primary" id="timerStart" data-en="Start" data-hi="शुरू करें">Start</button>
+          <button class="btn" id="timerReset" data-en="Reset" data-hi="रीसेट">Reset</button>
+        </div>
+        <div class="status" id="timerStatus" data-en="Ready when you are." data-hi="जब तैयार हों, शुरू करें।">Ready when you are.</div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="view" id="calculator">
+      <div class="page-heading">
+        <h1 data-en="Calculator" data-hi="कैलकुलेटर">Calculator</h1>
+        <p data-en="Basic arithmetic and percentage calculations." data-hi="जोड़, घटाव, गुणा, भाग और प्रतिशत की गणना।">Basic arithmetic and percentage calculations.</p>
+      </div>
+      <div class="card">
+        <div class="two-inputs">
+          <input class="field" id="calcA" type="number" step="any" data-en-placeholder="First number" data-hi-placeholder="पहली संख्या" placeholder="First number">
+          <input class="field" id="calcB" type="number" step="any" data-en-placeholder="Second number" data-hi-placeholder="दूसरी संख्या" placeholder="Second number">
+        </div>
+        <select class="field" id="calcOperation">
+          <option value="add">Addition (+) / जोड़</option>
+          <option value="subtract">Subtraction (-) / घटाव</option>
+          <option value="multiply">Multiplication (×) / गुणा</option>
+          <option value="divide">Division (÷) / भाग</option>
+          <option value="percent">A percent of B / B का A प्रतिशत</option>
+          <option value="change">Percentage change A to B / A से B का प्रतिशत बदलाव</option>
+        </select>
+        <button class="btn primary" style="width:100%;margin-top:12px" id="calculateBtn" data-en="Calculate" data-hi="गणना करें">Calculate</button>
+        <div class="calc-result">
+          <span class="muted" data-en="RESULT" data-hi="नतीजा">RESULT</span>
+          <strong id="calcResult">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEXT TOOLS -->
+    <section class="view" id="texttools">
+      <div class="page-heading">
+        <h1 data-en="Text Toolkit" data-hi="टेक्स्ट टूलकिट">Text Toolkit</h1>
+        <p data-en="Count, transform and copy text." data-hi="टेक्स्ट गिनें, बदलें और कॉपी करें।">Count, transform and copy text.</p>
+      </div>
+      <div class="card">
+        <textarea class="field" id="textInput" data-en-placeholder="Type or paste your text here..." data-hi-placeholder="अपना टेक्स्ट यहां लिखें या पेस्ट करें..." placeholder="Type or paste your text here..."></textarea>
+        <div class="text-stats">
+          <span><b id="wordCount">0</b> <span data-en="words" data-hi="शब्द">words</span></span>
+          <span><b id="charCount">0</b> <span data-en="characters" data-hi="अक्षर">characters</span></span>
+          <span><b id="noSpaceCount">0</b> <span data-en="without spaces" data-hi="बिना स्पेस">without spaces</span></span>
+        </div>
+        <div class="tool-buttons">
+          <button class="btn" data-text-action="upper" data-en="UPPERCASE" data-hi="बड़े अक्षर">UPPERCASE</button>
+          <button class="btn" data-text-action="lower" data-en="lowercase" data-hi="छोटे अक्षर">lowercase</button>
+          <button class="btn" data-text-action="title" data-en="Title Case" data-hi="हर शब्द बड़ा">Title Case</button>
+          <button class="btn" data-text-action="trim" data-en="Clean spaces" data-hi="स्पेस ठीक करें">Clean spaces</button>
+          <button class="btn primary" data-text-action="copy" data-en="Copy text" data-hi="टेक्स्ट कॉपी करें">Copy text</button>
+          <button class="btn danger" data-text-action="clear" data-en="Clear" data-hi="मिटाएं">Clear</button>
+        </div>
+        <div class="status" id="textStatus"></div>
+      </div>
+    </section>
+
+    <!-- CONVERTER -->
+    <section class="view" id="converter">
+      <div class="page-heading">
+        <h1 data-en="Unit Converter" data-hi="यूनिट कन्वर्टर">Unit Converter</h1>
+        <p data-en="Convert length, weight and temperature." data-hi="लंबाई, वजन और तापमान बदलें।">Convert length, weight and temperature.</p>
+      </div>
+      <div class="card">
+        <label class="muted" for="unitCategory" data-en="Category" data-hi="श्रेणी">Category</label>
+        <select class="field" id="unitCategory" style="margin-top:7px">
+          <option value="length">Length / लंबाई</option>
+          <option value="weight">Weight / वजन</option>
+          <option value="temperature">Temperature / तापमान</option>
+        </select>
+        <div style="margin-top:15px">
+          <label class="muted" for="unitValue" data-en="Value" data-hi="मान">Value</label>
+          <input class="field" id="unitValue" type="number" step="any" value="1" style="margin-top:7px">
+        </div>
+        <div class="converter-grid">
+          <div>
+            <label class="muted" for="unitFrom" data-en="From" data-hi="से">From</label>
+            <select class="field" id="unitFrom" style="margin-top:7px"></select>
+          </div>
+          <div>
+            <label class="muted" for="unitTo" data-en="To" data-hi="में">To</label>
+            <select class="field" id="unitTo" style="margin-top:7px"></select>
+          </div>
+        </div>
+        <div class="result-box">
+          <span class="muted" data-en="CONVERTED RESULT" data-hi="बदला हुआ नतीजा">CONVERTED RESULT</span>
+          <strong id="unitResult">1</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="settings">
+      <div class="page-heading">
+        <h1 data-en="Settings & Backup" data-hi="सेटिंग्स और बैकअप">Settings & Backup</h1>
+        <p data-en="Control your appearance and keep a copy of your data." data-hi="दिखावट बदलें और अपने डेटा की कॉपी रखें।">Control your appearance and keep a copy of your data.</p>
+      </div>
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <b data-en="Export backup" data-hi="बैकअप एक्सपोर्ट">Export backup</b>
+            <p class="muted" data-en="Download your tasks and notes as a JSON file." data-hi="अपने काम और नोट्स JSON फाइल में डाउनलोड करें।">Download your tasks and notes as a JSON file.</p>
+          </div>
+          <button class="btn primary" id="exportSettings" data-en="Export" data-hi="एक्सपोर्ट">Export</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <b data-en="Import backup" data-hi="बैकअप इम्पोर्ट">Import backup</b>
+            <p class="muted" data-en="Restore data from a ROZKAAM backup file." data-hi="ROZKAAM बैकअप फाइल से डेटा वापस लाएं।">Restore data from a ROZKAAM backup file.</p>
+          </div>
+          <button class="btn" id="importButton" data-en="Choose file" data-hi="फाइल चुनें">Choose file</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="setting-row">
+          <div>
+            <b data-en="Delete local data" data-hi="लोकल डेटा मिटाएं">Delete local data</b>
+            <p class="muted" data-en="Remove saved tasks and notes from this browser." data-hi="इस ब्राउज़र से सेव किए गए काम और नोट्स हटाएं।">Remove saved tasks and notes from this browser.</p>
+          </div>
+          <button class="btn danger" id="clearData" data-en="Clear data" data-hi="डेटा मिटाएं">Clear data</button>
+        </div>
+        <div class="status" id="settingsStatus"></div>
+        <div class="notice" data-en="Privacy: ROZKAAM runs in your browser. Tasks and notes are stored locally on this device. Export a backup before clearing browser data or moving to another device." data-hi="प्राइवेसी: ROZKAAM आपके ब्राउज़र में चलता है। काम और नोट्स इसी डिवाइस में सेव होते हैं। ब्राउज़र डेटा मिटाने या दूसरे डिवाइस पर जाने से पहले बैकअप एक्सपोर्ट करें।">
+          Privacy: ROZKAAM runs in your browser. Tasks and notes are stored locally on this device. Export a backup before clearing browser data or moving to another device.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ROZKAAM · EVERYDAY UTILITY HUB · VERSION 2.0<br>
+      Your data stays in this browser. No account required.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* ------------------------------
+   APP DATA AND LOCAL STORAGE
+------------------------------ */
+
+const STORAGE_KEY = "rozkaam_complete_v2";
+
+const defaultState = {
+  tasks: [],
+  notes: "",
+  theme: "dark",
+  lang: "en"
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved || typeof saved !== "object") return {...defaultState};
+
+    return {
+      tasks: Array.isArray(saved.tasks)
+        ? saved.tasks.filter(t => t && typeof t.text === "string")
+        : [],
+      notes: typeof saved.notes === "string" ? saved.notes : "",
+      theme: saved.theme === "light" ? "light" : "dark",
+      lang: saved.lang === "hi" ? "hi" : "en"
+    };
+  } catch {
+    return {...defaultState};
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function message(en, hi) {
+  return state.lang === "hi" ? hi : en;
+}
+
+/* ------------------------------
+   LANGUAGE
+------------------------------ */
+
+function applyLanguage() {
+  document.documentElement.lang = state.lang;
+
+  document.querySelectorAll("[data-en][data-hi]").forEach(el => {
+    el.textContent = state.lang === "hi"
+      ? el.dataset.hi
+      : el.dataset.en;
+  });
+
+  document.querySelectorAll("[data-en-placeholder][data-hi-placeholder]").forEach(el => {
+    el.placeholder = state.lang === "hi"
+      ? el.dataset.hiPlaceholder
+      : el.dataset.enPlaceholder;
+  });
+
+  document.getElementById("langBtn").textContent =
+    state.lang === "hi" ? "English" : "हिंदी";
+
+  document.getElementById("themeBtn").textContent =
+    state.theme === "dark"
+      ? message("Light mode", "लाइट मोड")
+      : message("Dark mode", "डार्क मोड");
+
+  updateTaskSummary();
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  state.lang = state.lang === "en" ? "hi" : "en";
+  saveState();
+  applyLanguage();
+});
+
+/* ------------------------------
+   THEME
+------------------------------ */
+
+function applyTheme() {
+  document.body.classList.toggle("light", state.theme === "light");
+  document.getElementById("themeBtn").textContent =
+    state.theme === "dark"
+      ? message("Light mode", "लाइट मोड")
+      : message("Dark mode", "डार्क मोड");
+}
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+});
+
+/* ------------------------------
+   PAGE NAVIGATION
+------------------------------ */
+
+function showView(viewId) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === viewId);
+  });
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.view === viewId);
+  });
+}
+
+document.querySelectorAll("[data-view]").forEach(button => {
+  button.addEventListener("click", () => showView(button.dataset.view));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => showView(button.dataset.go));
+});
+
+/* ------------------------------
+   HOME DASHBOARD
+------------------------------ */
+
+function updateDashboard() {
+  document.getElementById("statTasks").textContent = state.tasks.length;
+  document.getElementById("statDone").textContent =
+    state.tasks.filter(task => task.done).length;
+  document.getElementById("statNotes").textContent = state.notes.length;
+}
+
+/* ------------------------------
+   TO-DO LIST
+------------------------------ */
+
+let currentFilter = "all";
+
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+
+function updateTaskSummary() {
+  const completed = state.tasks.filter(task => task.done).length;
+  const remaining = state.tasks.length - completed;
+
+  document.getElementById("taskSummary").textContent =
+    message(
+      `${state.tasks.length} total · ${completed} completed · ${remaining} remaining`,
+      `कुल ${state.tasks.length} · ${completed} पूरे · ${remaining} बाकी`
+    );
+}
+
+function renderTasks() {
+  taskList.replaceChildren();
+
+  const visible = state.tasks.filter(task => {
+    if (currentFilter === "active") return !task.done;
+    if (currentFilter === "done") return task.done;
+    return true;
+  });
+
+  if (visible.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = message(
+      "No tasks here. Add a task to get started.",
+      "यहां कोई काम नहीं है। शुरू करने के लिए काम जोड़ें।"
+    );
+    taskList.appendChild(empty);
+  }
+
+  visible.forEach(task => {
+    const row = document.createElement("div");
+    row.className = "task" + (task.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = !!task.done;
+    checkbox.setAttribute("aria-label", "Mark task complete");
+
+    checkbox.addEventListener("change", () => {
+      task.done = checkbox.checked;
+      saveState();
+      renderTasks();
+    });
+
+    const name = document.createElement("span");
+    name.className = "task-name";
+    name.textContent = task.text;
+
+    const remove = document.createElement("button");
+    remove.className = "task-delete";
+    remove.type = "button";
+    remove.textContent = message("DELETE", "हटाएं");
+
+    remove.addEventListener("click", () => {
+      state.tasks = state.tasks.filter(item => item.id !== task.id);
+      saveState();
+      renderTasks();
+    });
+
+    row.append(checkbox, name, remove);
+    taskList.appendChild(row);
+  });
+
+  updateTaskSummary();
+  updateDashboard();
+}
+
+taskForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const text = taskInput.value.trim();
+  if (!text) return;
+
+  state.tasks.unshift({
+    id: Date.now().toString() + Math.random().toString(16).slice(2),
+    text,
+    done: false
+  });
+
+  taskInput.value = "";
+  const saved = saveState();
+  renderTasks();
+
+  if (!saved) {
+    document.getElementById("taskSummary").textContent =
+      message("Storage is full or unavailable.", "स्टोरेज भरा हुआ है या उपलब्ध नहीं है।");
+  }
+});
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(item => {
+      item.classList.toggle("selected", item === button);
+    });
+
+    renderTasks();
+  });
+});
+
+document.getElementById("clearCompleted").addEventListener("click", () => {
+  state.tasks = state.tasks.filter(task => !task.done);
+  saveState();
+  renderTasks();
+});
+
+/* ------------------------------
+   QUICK NOTES
+------------------------------ */
+
+const notesArea = document.getElementById("notesArea");
+const notesStatus = document.getElementById("notesStatus");
+
+notesArea.value = state.notes;
+
+notesArea.addEventListener("input", () => {
+  state.notes = notesArea.value;
+  const saved = saveState();
+
+  notesStatus.textContent = saved
+    ? message("Saved in this browser.", "इस ब्राउज़र में सेव हो गया।")
+    : message("Could not save. Storage may be full.", "सेव नहीं हुआ। स्टोरेज भरा हो सकता है।");
+
+  updateDashboard();
+});
+
+/* ------------------------------
+   FOCUS TIMER
+------------------------------ */
+
+let timerMode = "focus";
+let timerRemaining = 25 * 60;
+let timerInterval = null;
+
+const timerDisplay = document.getElementById("timerDisplay");
+const timerStart = document.getElementById("timerStart");
+const timerLabel = document.getElementById("timerLabel");
+const timerStatus = document.getElementById("timerStatus");
+
+function drawTimer() {
+  const mins = Math.floor(timerRemaining / 60);
+  const secs = timerRemaining % 60;
+
+  timerDisplay.textContent =
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+function stopTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  timerStart.textContent = message("Start", "शुरू करें");
+}
+
+function setTimerMode(mode) {
+  stopTimer();
+  timerMode = mode;
+  timerRemaining = mode === "focus" ? 25 * 60 : 5 * 60;
+
+  document.getElementById("focusMode").classList.toggle("primary", mode === "focus");
+  document.getElementById("breakMode").classList.toggle("primary", mode === "break");
+
+  timerLabel.textContent = mode === "focus"
+    ? message("FOCUS SESSION", "फोकस सेशन")
+    : message("BREAK SESSION", "ब्रेक सेशन");
+
+  timerStatus.textContent = message("Ready when you are.", "जब तैयार हों, शुरू करें।");
+  drawTimer();
+}
+
+timerStart.addEventListener("click", () => {
+  if (timerInterval !== null) {
+    stopTimer();
+    timerStatus.textContent = message("Timer paused.", "टाइमर रोक दिया गया।");
+    return;
+  }
+
+  if (timerRemaining <= 0) return;
+
+  timerStart.textContent = message("Pause", "रोकें");
+
+  timerInterval = setInterval(() => {
+    timerRemaining--;
+    drawTimer();
+
+    if (timerRemaining <= 0) {
+      stopTimer();
+      timerStatus.textContent = message("Session complete!", "सेशन पूरा हुआ!");
+      timerLabel.textContent = message("WELL DONE", "बहुत अच्छा");
+    }
+  }, 1000);
+});
+
+document.getElementById("timerReset").addEventListener("click", () => {
+  setTimerMode(timerMode);
+});
+
+document.getElementById("focusMode").addEventListener("click", () => setTimerMode("focus"));
+document.getElementById("breakMode").addEventListener("click", () => setTimerMode("break"));
+
+/* ------------------------------
+   CALCULATOR
+------------------------------ */
+
+document.getElementById("calculateBtn").addEventListener("click", () => {
+  const aText = document.getElementById("calcA").value.trim();
+  const bText = document.getElementById("calcB").value.trim();
+  const output = document.getElementById("calcResult");
+
+  if (aText === "" || bText === "") {
+    output.textContent = message("Enter both numbers.", "दोनों संख्याएं लिखें।");
+    return;
+  }
+
+  const a = Number(aText);
+  const b = Number(bText);
+  const operation = document.getElementById("calcOperation").value;
+
+  let answer;
+
+  switch (operation) {
+    case "add": answer = a + b; break;
+    case "subtract": answer = a - b; break;
+    case "multiply": answer = a * b; break;
+    case "divide":
+      if (b === 0) {
+        output.textContent = message("Cannot divide by zero.", "शून्य से भाग नहीं कर सकते।");
+        return;
+      }
+      answer = a / b;
+      break;
+    case "percent": answer = (a / 100) * b; break;
+    case "change":
+      if (a === 0) {
+        output.textContent = message("Starting value cannot be zero.", "शुरुआती मान शून्य नहीं हो सकता।");
+        return;
+      }
+      answer = ((b - a) / Math.abs(a)) * 100;
+      break;
+  }
+
+  if (!Number.isFinite(answer)) {
+    output.textContent = message("Invalid result.", "गलत नतीजा।");
+    return;
+  }
+
+  output.textContent = Number(answer.toPrecision(12)).toString() +
+    (operation === "change" ? "%" : "");
+});
+
+/* ------------------------------
+   TEXT TOOLKIT
+------------------------------ */
+
+const textInput = document.getElementById("textInput");
+
+function updateTextStats() {
+  const text = textInput.value;
+  const trimmed = text.trim();
+
+  const words = trimmed ? trimmed.split(/\s+/u).length : 0;
+
+  document.getElementById("wordCount").textContent = words;
+  document.getElementById("charCount").textContent = text.length;
+  document.getElementById("noSpaceCount").textContent =
+    text.replace(/\s/g, "").length;
+}
+
+textInput.addEventListener("input", updateTextStats);
+
+document.querySelectorAll("[data-text-action]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const action = button.dataset.textAction;
+    const status = document.getElementById("textStatus");
+
+    switch (action) {
+      case "upper":
+        textInput.value = textInput.value.toUpperCase();
+        break;
+      case "lower":
+        textInput.value = textInput.value.toLowerCase();
+        break;
+      case "title":
+        textInput.value = textInput.value.toLowerCase().replace(
+          /(^|[\s.!?])([a-z])/g,
+          (match, before, letter) => before + letter.toUpperCase()
+        );
+        break;
+      case "trim":
+        textInput.value = textInput.value
+          .split("\n")
+          .map(line => line.trim().replace(/\s+/g, " "))
+          .join("\n")
+          .trim();
+        break;
+      case "clear":
+        textInput.value = "";
+        status.textContent = message("Text cleared.", "टेक्स्ट मिटा दिया गया।");
+        break;
+      case "copy":
+        try {
+          await navigator.clipboard.writeText(textInput.value);
+          status.textContent = message("Text copied.", "टेक्स्ट कॉपी हो गया।");
+        } catch {
+          textInput.select();
+          status.textContent = message(
+            "Text selected. Press Ctrl+C to copy.",
+            "टेक्स्ट चुन लिया गया है। कॉपी करने के लिए Ctrl+C दबाएं।"
+          );
+        }
+        break;
+    }
+
+    updateTextStats();
+  });
+});
+
+/* ------------------------------
+   UNIT CONVERTER
+------------------------------ */
+
+const unitData = {
+  length: {
+    m: 1,
+    km: 1000,
+    cm: 0.01,
+    mm: 0.001,
+    ft: 0.3048,
+    inch: 0.0254,
+    mile: 1609.344
+  },
+  weight: {
+    kg: 1,
+    g: 0.001,
+    mg: 0.000001,
+    lb: 0.45359237,
+    oz: 0.028349523125
+  },
+  temperature: {
+    C: 1,
+    F: 1,
+    K: 1
+  }
+};
+
+const unitNames = {
+  m: "Meters (m)",
+  km: "Kilometers (km)",
+  cm: "Centimeters (cm)",
+  mm: "Millimeters (mm)",
+  ft: "Feet (ft)",
+  inch: "Inches (in)",
+  mile: "Miles",
+  kg: "Kilograms (kg)",
+  g: "Grams (g)",
+  mg: "Milligrams (mg)",
+  lb: "Pounds (lb)",
+  oz: "Ounces (oz)",
+  C: "Celsius (°C)",
+  F: "Fahrenheit (°F)",
+  K: "Kelvin (K)"
+};
+
+const category = document.getElementById("unitCategory");
+const unitFrom = document.getElementById("unitFrom");
+const unitTo = document.getElementById("unitTo");
+
+function fillUnitOptions() {
+  const units = Object.keys(unitData[category.value]);
+
+  unitFrom.replaceChildren();
+  unitTo.replaceChildren();
+
+  units.forEach((unit, index) => {
+    const first = document.createElement("option");
+    first.value = unit;
+    first.textContent = unitNames[unit];
+
+    const second = document.createElement("option");
+    second.value = unit;
+    second.textContent = unitNames[unit];
+
+    unitFrom.appendChild(first);
+    unitTo.appendChild(second);
+
+    if (index === 0) second.selected = false;
+    if (index === 1) unitTo.value = unit;
+  });
+
+  calculateUnit();
+}
+
+function temperatureToC(value, unit) {
+  if (unit === "F") return (value - 32) * 5 / 9;
+  if (unit === "K") return value - 273.15;
+  return value;
+}
+
+function cToTemperature(value, unit) {
+  if (unit === "F") return value * 9 / 5 + 32;
+  if (unit === "K") return value + 273.15;
+  return value;
+}
+
+function calculateUnit() {
+  const valueText = document.getElementById("unitValue").value.trim();
+  const result = document.getElementById("unitResult");
+
+  if (valueText === "") {
+    result.textContent = "—";
+    return;
+  }
+
+  const value = Number(valueText);
+  if (!Number.isFinite(value)) {
+    result.textContent = message("Invalid value", "गलत मान");
+    return;
+  }
+
+  const from = unitFrom.value;
+  const to = unitTo.value;
+  let answer;
+
+  if (category.value === "temperature") {
+    answer = cToTemperature(temperatureToC(value, from), to);
+  } else {
+    const baseValue = value * unitData[category.value][from];
+    answer = baseValue / unitData[category.value][to];
+  }
+
+  result.textContent =
+    Number(answer.toPrecision(12)).toString() + " " + to;
+}
+
+category.addEventListener("change", fillUnitOptions);
+unitFrom.addEventListener("change", calculateUnit);
+unitTo.addEventListener("change", calculateUnit);
+document.getElementById("unitValue").addEventListener("input", calculateUnit);
+
+/* ------------------------------
+   BACKUP EXPORT AND IMPORT
+------------------------------ */
+
+function exportBackup() {
+  const backup = {
+    app: "ROZKAAM",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "rozkaam-backup-" +
+    new Date().toISOString().slice(0, 10) + ".json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("settingsStatus").textContent =
+    message("Backup downloaded.", "बैकअप डाउनलोड हो गया।");
+}
+
+document.getElementById("exportTop").addEventListener("click", exportBackup);
+document.getElementById("exportSettings").addEventListener("click", exportBackup);
+
+const importFile = document.getElementById("importFile");
+
+document.getElementById("importButton").addEventListener("click", () => {
+  importFile.click();
+});
+
+importFile.addEventListener("change", async () => {
+  const file = importFile.files && importFile.files[0];
+  if (!file) return;
+
+  try {
+    const parsed = JSON.parse(await file.text());
+    const data = parsed.data;
+
+    if (
+      parsed.app !== "ROZKAAM" ||
+      !data ||
+      !Array.isArray(data.tasks) ||
+      typeof data.notes !== "string"
+    ) {
+      throw new Error("Invalid backup file");
+    }
+
+    const okay = confirm(message(
+      "Import this backup? Current tasks and notes will be replaced.",
+      "यह बैकअप इम्पोर्ट करें? अभी के काम और नोट्स बदल जाएंगे।"
+    ));
+
+    if (!okay) return;
+
+    state = {
+      tasks: data.tasks
+        .filter(task => task && typeof task.text === "string")
+        .map(task => ({
+          id: String(task.id || Date.now() + Math.random()),
+          text: task.text.slice(0, 160),
+          done: !!task.done
+        })),
+      notes: data.notes.slice(0, 30000),
+      theme: data.theme === "light" ? "light" : "dark",
+      lang: data.lang === "hi" ? "hi" : "en"
+    };
+
+    saveState();
+
+    notesArea.value = state.notes;
+    renderTasks();
+    applyTheme();
+    applyLanguage();
+    updateDashboard();
+    calculateUnit();
+
+    document.getElementById("settingsStatus").textContent =
+      message("Backup restored successfully.", "बैकअप सफलतापूर्वक वापस आ गया।");
+  } catch {
+    document.getElementById("settingsStatus").textContent =
+      message("Could not read this backup file.", "यह बैकअप फाइल पढ़ी नहीं जा सकी।");
+  } finally {
+    importFile.value = "";
+  }
+});
+
+/* ------------------------------
+   CLEAR SAVED DATA
+------------------------------ */
+
+document.getElementById("clearData").addEventListener("click", () => {
+  const okay = confirm(message(
+    "Delete all saved tasks and notes from this browser? Export a backup first if needed.",
+    "क्या इस ब्राउज़र से सभी सेव किए गए काम और नोट्स हटाने हैं? जरूरत हो तो पहले बैकअप लें।"
+  ));
+
+  if (!okay) return;
+
+  state.tasks = [];
+  state.notes = "";
+
+  saveState();
+
+  notesArea.value = "";
+  renderTasks();
+  updateDashboard();
+
+  document.getElementById("settingsStatus").textContent =
+    message("Local tasks and notes cleared.", "लोकल काम और नोट्स हटा दिए गए।");
+});
+
+/* ------------------------------
+   INITIALIZE APP
+------------------------------ */
+
+function initializeApp() {
+  applyLanguage();
+  applyTheme();
+  renderTasks();
+  updateDashboard();
+  notesArea.value = state.notes;
+  fillUnitOptions();
+  drawTimer();
+  updateTextStats();
+}
+
+initializeApp();
+</script>
+
+</body>
+</html>
+
